@@ -535,7 +535,7 @@ const updatestatus = async (item: any) => {
                       >
                         <span
                           :class="
-                            item.status === 'ACTIVE'
+                            item.status === 'LOST'
                               ? 'translate-x-6'
                               : 'translate-x-1'
                           "
