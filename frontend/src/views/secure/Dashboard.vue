@@ -457,18 +457,10 @@ const updatestatus = async (item: any) => {
                   <label class="radio-label">
                     <input
                       type="radio"
-                      value="LOST"
-                      v-model="itemcreation.status"
-                    />
-                    ACTIVE
-                  </label>
-                  <label class="radio-label">
-                    <input
-                      type="radio"
                       value="ACTIVE"
                       v-model="itemcreation.status"
                     />
-                    LOST
+                    ACTIVE
                   </label>
                 </div>
               </div>
