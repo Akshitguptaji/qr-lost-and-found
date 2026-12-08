@@ -28,8 +28,11 @@ const archieveitem = computed(() =>
   itemlist.value.filter((item) => item.status === "ARCHIVED"),
 );
 const activeitem = computed(() =>
-  itemlist.value.filter((item) => item.status === "ACTIVE"),
+  itemlist.value.filter(
+    (item) => item.status === "ACTIVE" || item.status === "LOST",
+  ),
 );
+
 const printSpecificQRCode = (item: any) => {
   const base64 = item.qrImage;
   const printWindow = window.open("", "_blank");
@@ -360,6 +363,7 @@ const updatestatus = async (item: any) => {
     if (!response.ok) {
       throw new Error(`Failed to update status: ${response.statusText}`);
     }
+    item.status = newStatus;
     await getitem(); // Refresh the item list after updating status
     // const responseData = await response.json();
     // console.log("Update status response:", responseData);
