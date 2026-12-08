@@ -363,7 +363,7 @@ const updatestatus = async (item: any) => {
     if (!response.ok) {
       throw new Error(`Failed to update status: ${response.statusText}`);
     }
-    item.status = newStatus;
+    // item.status = newStatus;
     await getitem(); // Refresh the item list after updating status
     // const responseData = await response.json();
     // console.log("Update status response:", responseData);
